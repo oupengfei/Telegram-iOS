@@ -431,9 +431,12 @@ public final class WindowHostView {
         // Catalyst: UIView.reservedRegions(kind:) (iOS 27.1) is absent from the Catalyst SDK and a Mac has no fold.
         return nil
         #else
+        // The API is only present in the iOS 27.1 SDK (Swift 6.4 / Xcode 27.1). Keep the older-SDK build working.
+        #if compiler(>=6.4)
         if #available(iOS 27.1, *) {
             return self.eventView.reservedRegions(kind: .division).first(where: \.isActive)?.frame
         }
+        #endif
         return nil
         #endif
     }
